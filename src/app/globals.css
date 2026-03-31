@@ -1,26 +1,203 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F5F3F0;
+  --foreground: #1A1A1A;
+  --terracotta: #C4654A;
+  --terracotta-light: #D4876F;
+  --terracotta-dark: #A34E36;
+  --terracotta-glow: rgba(196, 101, 74, 0.15);
+  --surface: #EDEAE6;
+  --surface-raised: rgba(255, 255, 255, 0.55);
+  --text-secondary: #7A7672;
+  --text-tertiary: #A8A4A0;
+  --glass-bg: rgba(255, 255, 255, 0.28);
+  --glass-bg-hover: rgba(255, 255, 255, 0.42);
+  --glass-border: rgba(255, 255, 255, 0.45);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  --glass-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.08);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-light: var(--terracotta-light);
+  --color-terracotta-dark: var(--terracotta-dark);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-dm-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Glassmorphism Utility ── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  box-shadow: var(--glass-shadow);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
 }
 
+.glass:hover {
+  box-shadow: var(--glass-shadow-lg);
+  background: var(--glass-bg-hover);
+}
+
+.glass-static {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  box-shadow: var(--glass-shadow);
+}
+
+/* ── Background Mesh ── */
+.bg-mesh {
+  background-image:
+    radial-gradient(at 20% 20%, rgba(196, 101, 74, 0.06) 0px, transparent 60%),
+    radial-gradient(at 80% 10%, rgba(196, 101, 74, 0.04) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(196, 101, 74, 0.05) 0px, transparent 60%),
+    radial-gradient(at 90% 90%, rgba(0, 0, 0, 0.02) 0px, transparent 50%);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(196, 101, 74, 0.2);
+  color: var(--foreground);
+}
+
+/* ── Body ── */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* ── Markdown Prose ── */
+.prose-proposal {
+  line-height: 1.8;
+  color: var(--foreground);
+}
+
+.prose-proposal h1 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+}
+
+.prose-proposal h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin-top: 1.75rem;
+  margin-bottom: 0.6rem;
+  color: var(--foreground);
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.prose-proposal h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--terracotta-dark);
+}
+
+.prose-proposal p {
+  margin-bottom: 1rem;
+}
+
+.prose-proposal ul, .prose-proposal ol {
+  margin-left: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.prose-proposal li {
+  margin-bottom: 0.35rem;
+}
+
+.prose-proposal strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.prose-proposal code {
+  font-size: 0.875rem;
+  padding: 0.15rem 0.4rem;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 0.3rem;
+}
+
+.prose-proposal blockquote {
+  border-left: 3px solid var(--terracotta);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ── Fade-in Animation ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(196, 101, 74, 0.05) 25%,
+    rgba(196, 101, 74, 0.12) 50%,
+    rgba(196, 101, 74, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ── Textarea / Input Reset ── */
+textarea:focus, input:focus {
+  outline: none;
 }
